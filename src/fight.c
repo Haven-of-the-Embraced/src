@@ -6497,7 +6497,7 @@ void do_ground(CHAR_DATA *ch, char *argument)
     
     if (ch == victim)
     {
-        send_to_char("Is that even physically possible?!\n\r", ch);
+        send_to_char("Ok, You're Grounded.\n\r", ch);
         return;
     }
 
@@ -6576,13 +6576,8 @@ void do_ground(CHAR_DATA *ch, char *argument)
             act("$n knocks $N out of the sky!", ch, NULL, victim, TO_NOTVICT);
         }
 
-        af.where = TO_AFFECTS;
-        af.type = gsn_ground;
-        af.level = ch->level;
-        af.duration = dicesuccess - 2;
-        af.location = APPLY_NONE;
-        af.modifier = 0;
-        af.bitvector = AFF_SLEEP;
+        STOPPED(victim, 2* PULSE_VIOLENCE);
+or 		DAZE_STATE(victim, 4 * PULSE_VIOLENCE);
         affect_join(victim, &af);
         gain_exp(ch, dicesuccess);
         check_improve(ch, gsn_ground, TRUE, 2);

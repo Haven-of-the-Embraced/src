@@ -27,5 +27,10 @@ jobs:
               cd /home/havenlive/src
               git fetch -p --tags
               git checkout ${{ github.event.release.tag_name }}
-              make new -j2
+              if [ -f src/Makefile ]; then
+                make -C src new -j2
+                cp -f src/rom ./rom
+              else
+                make new -j2
+              fi
             fi

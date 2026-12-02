@@ -23,8 +23,8 @@ LIMBO_BACKUP_PATH = os.path.join(DATA_DIR, "limbo.are.standalone.bak")
 
 CORE_AREAS = {"limbo.are", "codespecii.are"}
 
-# Unlinked legacy files not in production area.lst that collide with active areas
-EXCLUDED_UNLINKED_AREAS = {"twocity4.are", "drachenx.are"}
+# Unlinked/superseded legacy files that collide with active areas
+EXCLUDED_UNLINKED_AREAS = {"twocity4.are", "drachenx.are", "area0.are", "prelude.are"}
 
 PRODUCTION_VNUM_OVERRIDES = [
     ("VnumTemple", 701),
@@ -37,7 +37,7 @@ PRODUCTION_VNUM_OVERRIDES = [
     ("VnumHonor", 4300),
     ("VnumCircle", 4400),
     ("VnumBalance", 4500),
-    ("VnumPrelude", 150),
+    ("VnumPrelude", 250),
     ("HometownChester", 701),
     ("HometownGeneva", 10995),
     ("HometownFigueres", 13959),

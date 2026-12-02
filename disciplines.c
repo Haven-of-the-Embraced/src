@@ -8756,6 +8756,11 @@ void do_fleshcraft(CHAR_DATA *ch, char *argument)
     }
     if ( !str_prefix(arg1,"hellhound"))
     {
+        if(ch->pcdata->discipline[VICISSITUDE] < 2)
+        {
+            send_to_char("You are not skilled enough in Vicissitude to craft a hellhound.\n\r",ch);
+            return;
+        }
         if(mob->race != race_lookup("wolf") &&
                 mob->race != race_lookup("dog"))
         {

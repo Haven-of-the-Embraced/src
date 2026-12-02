@@ -36,6 +36,9 @@ data/*.bak
 data/*.pre-init
 nohup.out
 scripts/nohup.out
+scripts/discord_bot/venv/
+scripts/discord_bot/.venv/
+__pycache__/
 
 # External / production area files (keep core defaults tracked)
 area/*.are

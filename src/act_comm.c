@@ -2378,16 +2378,19 @@ void do_group( CHAR_DATA *ch, char *argument )
     {
         if ( is_same_group( gch, ch ) )
         {
+        int hp_pct = gch->max_hit > 0 ? 100 * gch->hit / gch->max_hit : 0;
+        int mn_pct = (!IS_NPC(gch) && gch->max_mana > 0) ? 100 * gch->mana / gch->max_mana : 100;
+        int mv_pct = (!IS_NPC(gch) && gch->max_move > 0) ? 100 * gch->move / gch->max_move : 100;
         sprintf( buf,
         "[%3d] %-26s HP: %s%3d%{x MN: %s%3d%{x MV: %s%3d%{x  {x%5d xp tnl\n\r",
             gch->level,
             capitalize( PERS(gch, ch, TRUE) ),
-            100 * gch->hit / gch->max_hit < 15 ? "{R" : 100 * gch->hit / gch->max_hit < 50 ? "{Y" : "{G",
-            100 * gch->hit / gch->max_hit,
-            IS_NPC(gch) ? "{G" : 100 * gch->mana / gch->max_mana < 15 ? "{R" : 100 * gch->mana / gch->max_mana < 50 ? "{Y" : "{G",
-            IS_NPC(gch) ? 100 : 100 * gch->mana / gch->max_mana,
-            IS_NPC(gch) ? "{G" : 100 * gch->move / gch->max_move < 15 ? "{R" : 100 * gch->move / gch->max_move < 50 ? "{Y" : "{G",
-            IS_NPC(gch) ? 100 : 100 * gch->move / gch->max_move,
+            hp_pct < 15 ? "{R" : hp_pct < 50 ? "{Y" : "{G",
+            hp_pct,
+            mn_pct < 15 ? "{R" : mn_pct < 50 ? "{Y" : "{G",
+            mn_pct,
+            mv_pct < 15 ? "{R" : mv_pct < 50 ? "{Y" : "{G",
+            mv_pct,
             IS_NPC(gch) ? 0 : ((gch->level + 1) * exp_per_level(gch,gch->pcdata->points) - gch->exp) );
         send_to_char( buf, ch );
         }

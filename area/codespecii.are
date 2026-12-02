@@ -3098,6 +3098,12 @@ D1
 ~
 0 -1 111
 S
+#188
+An Overgrown Courtyard~
+Dry grass and weathered flagstones surround a plain oak table in this quiet,
+secluded courtyard.~
+0 12 2
+S
 #250
 The Lychgate in the Wood~
 Black pines crowd close on every side, their needles whispering in a wind
@@ -3368,7 +3374,7 @@ D0
 An arch of light leads north to the New Temple.
 ~
 ~
-0 0 101
+0 0 701
 D2
 The way back lies south.
 ~

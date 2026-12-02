@@ -182,6 +182,49 @@ F imm a
 F for AHMV
 F par ABCDEFGHIJK
 End
+#9
+#MOBFORMAT dynamic
+Name town crier citizen~
+ShD a town crier~
+LnD A town crier stands near the stone pillar, watching the street.
+~
+Desc A calm townsfolk sentinel watches over the center of Main Street.
+~
+Race human~
+Act AB
+Act2 E
+Aff 0
+Align 0
+Group 0
+Level 1
+Hitroll 0
+HitDice 1d1+10
+ManaDice 0d0+0
+DamDice 1d2+0
+DamType punch
+AcPierce 0
+AcBash 0
+AcSlash 0
+AcExotic 0
+AttrFlags 0
+AbilFlags 0
+OffFlags 0
+ImmFlags 0
+ResFlags 0
+VulnFlags P
+StartPos stand
+DefaultPos stand
+Sex none
+Wealth 0
+Form 0
+Parts 0
+Size medium
+Material unknown~
+MaxLoad -1
+F imm a
+F for AHMV
+F par ABCDEFGHIJK
+End
 #22
 #MOBFORMAT dynamic
 Name acquaintance ally allies~
@@ -887,6 +930,25 @@ D4
 ~
 0 -1 101
 S
+#7
+The Nexus Chamber~
+A quiet vaulted chamber connects several distant passages across the realm.
+~
+0 12 0
+S
+#27
+Beneath the Abbey~
+Cool stone steps descend into a quiet chamber beneath the Abbey of Saint John.
+~
+0 12 0
+S
+#31
+Memorial to the Fallen Heroes~
+Quiet stone tablets line this solemn hall in memory of the Fallen Heroes of
+Haven of the Embraced.
+~
+0 12 0
+S
 #0
 
 
@@ -907,6 +969,15 @@ S
 
 
 #MPCODE
+#12
+Immortal Temple Give Stub 12~
+~
+#13
+Immortal Temple Give Stub 13~
+~
+#14
+Immortal Temple Entry Stub 14~
+~
 #27
 Rats Attack~
 mob echo {UWith a mighty ferocity, $I scurries and attacks!{x

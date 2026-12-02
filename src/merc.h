@@ -1532,8 +1532,8 @@ struct  kill_data
 #define OBJ_VNUM_TOME                  obj_vnum_tome
 
 /* crafting stuff */
-#define OBJ_VNUM_TREE_DEFAULT          60
-#define OBJ_VNUM_VEIN_DEFAULT          70
+#define OBJ_VNUM_TREE_DEFAULT          200
+#define OBJ_VNUM_VEIN_DEFAULT          210
 #define OBJ_VNUM_PLANK_DEFAULT         102
 #define OBJ_VNUM_BLOCK_DEFAULT         107
 #define OBJ_VNUM_BANDAGE_DEFAULT       123
@@ -1810,7 +1810,7 @@ struct  kill_data
 #define ROOM_VNUM_DEMISE_DEFAULT  106
 #define ROOM_VNUM_HONOR_DEFAULT   107
 #define ROOM_VNUM_PARADOX_DEFAULT 105
-#define ROOM_VNUM_PRELUDE_DEFAULT 150
+#define ROOM_VNUM_PRELUDE_DEFAULT 250
 
 #define ROOM_VNUM_CHAT          room_vnum_chat
 #define ROOM_VNUM_TEMPLE        room_vnum_temple

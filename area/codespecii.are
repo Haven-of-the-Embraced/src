@@ -3374,7 +3374,7 @@ D0
 An arch of light leads north to the New Temple.
 ~
 ~
-0 0 701
+0 0 101
 D2
 The way back lies south.
 ~
@@ -3729,7 +3729,7 @@ mob echoat $n {w  {chelp <word>{w - when in doubt{x
 Prelude the Bishop of the Belfry graduate~
 mob echoat $n {cThe Bishop hauls on the bell rope.{x
 mob echoat $n {w{yBOOOONG... The great bell tolls and the cathedral dissolves around you.{x{x
-mob transfer $n 101
+mob transfer $n temple
 ~
 #0
 

@@ -5737,7 +5737,7 @@ void do_hotcopy( CHAR_DATA *ch, char *argument )
     else
     {
         char cmd[MAX_STRING_LENGTH];
-        sprintf(cmd, "grep -v '\\$' ../area/area.lst > ../area/area.lst.tmp; echo '%s' >> ../area/area.lst.tmp; echo '$' >> ../area/area.lst.tmp; mv ../area/area.lst.tmp ../area/area.lst", arg1);
+        sprintf(cmd, "grep -v '\\$' ../data/area.lst > ../data/area.lst.tmp; echo '%s' >> ../data/area.lst.tmp; echo '$' >> ../data/area.lst.tmp; mv ../data/area.lst.tmp ../data/area.lst", arg1);
         system(cmd);
     }
 

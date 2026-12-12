@@ -907,6 +907,296 @@ portal 0 0
 4 0 0 0
 0 0 F 0 0
 1 0 0 P
+#60
+yew tree~
+a yew tree~
+A wispy yew tree grows here, reaching for the sky.~
+unknown~
+0
+resource 0 0
+0 0 0 0
+0 0 0 0 0
+3 0 0 P
+#61
+maple tree~
+a maple tree~
+A strong maple tree is heavily rooted into the ground here.~
+unknown~
+0
+resource 0 0
+0 0 0 0
+0 0 0 0 0
+4 0 0 P
+#62
+ash tree~
+an ash tree~
+A willowy ash tree sways in the wind.~
+unknown~
+0
+resource 0 0
+0 0 0 0
+0 0 0 0 0
+5 0 0 P
+#63
+walnut tree~
+a walnut tree~
+A tall and full walnut tree casts a large shady spot here on the ground.~
+unknown~
+0
+resource 0 0
+0 0 0 0
+0 0 0 0 0
+6 0 0 P
+#64
+oak tree~
+an oak tree~
+A stately oak towers over the flora and fauna in this part of the forest.~
+unknown~
+0
+resource 0 0
+0 0 0 0
+0 0 0 0 0
+7 0 0 P
+#65
+yew log~
+a log of yew~
+A log cut from a yew tree lies here.~
+unknown~
+0
+resource W A
+0 0 0 0
+0 0 0 0 0
+0 100 10000 P
+#66
+maple log~
+a log of maple~
+A log cut from a maple tree lies here.~
+unknown~
+0
+resource W A
+0 0 0 0
+0 0 0 0 0
+0 100 10000 P
+#67
+ash log~
+a log of ash~
+A log cut from an ash tree lies here.~
+unknown~
+0
+resource W A
+0 0 0 0
+0 0 0 0 0
+0 100 10000 P
+#68
+walnut log~
+a log of walnut~
+A log cut from a walnut tree lies here.~
+unknown~
+0
+resource W A
+0 0 0 0
+0 0 0 0 0
+0 100 10000 P
+#69
+oak log~
+a log of oak~
+A log cut from an oak tree lies here.~
+unknown~
+0
+resource W A
+0 0 0 0
+0 0 0 0 0
+0 100 10000 P
+#70
+vein iron~
+a vein of iron~
+A vein of iron is exposed here.~
+unknown~
+0
+resource D 0
+0 0 0 0
+0 0 0 0 0
+0 0 0 P
+#71
+vein copper~
+a vein of copper~
+A vein of copper is exposed here.~
+unknown~
+0
+resource D 0
+0 0 0 0
+0 0 0 0 0
+0 0 0 P
+#72
+vein tin~
+a vein of tin~
+A vein of tin is exposed here.~
+unknown~
+0
+resource D 0
+0 0 0 0
+0 0 0 0 0
+0 0 0 P
+#73
+vein nickel~
+a vein of nickel~
+A vein of nickel is exposed here.~
+unknown~
+0
+resource D 0
+0 0 0 0
+0 0 0 0 0
+0 0 0 P
+#74
+vein silver~
+a vein of silver~
+A vein of silver is exposed here.~
+unknown~
+0
+resource D 0
+0 0 0 0
+0 0 0 0 0
+0 0 0 P
+#75
+vein gold~
+a vein of gold~
+A vein of gold is exposed here.~
+unknown~
+0
+resource D 0
+0 0 0 0
+0 0 0 0 0
+0 0 0 P
+#76
+vein lead~
+a vein of lead~
+A vein of lead is exposed here.~
+unknown~
+0
+resource D 0
+0 0 0 0
+0 0 0 0 0
+0 0 0 P
+#77
+vein coal~
+a vein of coal~
+A vein of coal is exposed here.~
+unknown~
+0
+resource D 0
+0 0 0 0
+0 0 0 0 0
+0 0 0 P
+#78
+vein zinc~
+a vein of zinc~
+A vein of zinc is exposed here.~
+unknown~
+0
+resource D 0
+0 0 0 0
+0 0 0 0 0
+0 0 0 P
+#80
+chunk iron ore~
+a chunk of iron ore~
+A filthy piece of iron ore lies here in the dirt.~
+iron~
+0
+resource W A
+0 0 0 0
+0 0 0 0 0
+0 12 10000 P
+#81
+chunk copper ore~
+a chunk or copper ore~
+A greenish hunk of copper ore lies here.~
+copper~
+0
+resource W A
+0 0 0 0
+0 0 0 0 0
+0 12 15000 P
+#82
+chunk tin ore~
+a chunk or tin ore~
+A small, dull rock of tin ore sits in the dust.~
+tim~
+0
+resource W A
+0 0 0 0
+0 0 0 0 0
+0 12 35000 P
+#83
+chunk nickel ore~
+a chunk of nickel ore~
+A small piece of nickel pokes up out of the dirt.~
+nickel~
+0
+resource W A
+0 0 0 0
+0 0 0 0 0
+0 12 30000 P
+#84
+chunk silver ore~
+a chunk of silver ore~
+A small piece of silver gleams brightly despite a covering of dirt.~
+silver~
+0
+resource W A
+0 0 0 0
+0 0 0 0 0
+0 12 40000 P
+#85
+chunk gold ore~
+a chunk of gold ore~
+A valuable chunk of gold ore lies here.~
+gold~
+0
+resource W A
+0 0 0 0
+0 0 0 0 0
+0 12 45000 P
+#86
+chunk lead ore~
+a chunk of lead ore~
+A dark grey chunk of metal ore lies here.~
+lead~
+0
+resource W A
+0 0 0 0
+0 0 0 0 0
+0 12 25000 P
+#87
+chunk coal ore~
+a chunk of coal~
+A piece of coal lies here in the dirt.~
+coal~
+0
+resource W A
+0 0 0 0
+0 0 0 0 0
+0 12 5000 P
+#88
+chunk zinc ore~
+a chunk of zinc ore~
+A piece of rock that must have been broken off of a zinc deposit lies here.~
+zinc~
+0
+resource W A
+0 0 0 0
+0 0 0 0 0
+0 12 20000 P
+#90
+pick axe pickaxe~
+a pickaxe~
+A pickaxe lies here.~
+unknown~
+0
+tool 0 AN
+0 0 0 0
+100 'pickaxe' 0 0 0
+0 0 0 P
 #0
 
 

@@ -32,8 +32,16 @@ data/last.txt
 data/player.lst
 data/shutdown.txt
 data/web_who.json
+data/gods.txt
+data/nohelps.txt
+data/config.bk
+data/copyover.data
+data/.standalone_backup/
 data/*.bak
 data/*.pre-init
+backups/
+*.tgz
+*.tar.gz
 nohup.out
 scripts/nohup.out
 scripts/discord_bot/venv/

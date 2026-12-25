@@ -50,7 +50,7 @@ jobs:
           mkdir -p log gods player/bk
           docker run --rm \
             --user "$(id -u):$(id -g)" \
-            -v "${{ github.workspace }}/area:/opt/haven/area:ro" \
+            -v "${{ github.workspace }}/area:/opt/haven/area" \
             -v "${{ github.workspace }}/data:/opt/haven/data" \
             -v "${{ github.workspace }}/player:/opt/haven/player" \
             -v "${{ github.workspace }}/log:/opt/haven/log" \

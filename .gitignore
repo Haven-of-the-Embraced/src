@@ -1,7 +1,10 @@
-# Compiled objects and binaries
+# Compiled objects, dependency files, and binaries
 *.o
 src/obj/*.o
+src/obj/*.d
 src/rom
+src/rom.new
+src/rom.prev
 src/core*
 core*
 

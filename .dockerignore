@@ -9,5 +9,8 @@ log
 memdump
 import
 src/obj/*.o
+src/obj/*.d
 src/rom
+src/rom.new
+src/rom.prev
 src/core*

@@ -1,0 +1,22 @@
+# Normalize text files to LF on checkout so Docker/Linux builds work on Windows too.
+* text=auto eol=lf
+
+*.c text eol=lf
+*.h text eol=lf
+Makefile text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+Dockerfile text eol=lf
+
+# MUD runtime & area files must retain LF line endings for ROM's fread_* parsers
+*.are text eol=lf
+*.dat text eol=lf
+*.lst text eol=lf
+*.cfg text eol=lf
+*.txt text eol=lf
+
+# PowerShell scripts
+*.ps1 text eol=crlf

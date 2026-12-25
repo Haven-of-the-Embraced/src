@@ -1,8 +1,12 @@
 services:
   mud:
     build: .
+    env_file:
+      - path: .env
+        required: false
     ports:
       - "${HAVEN_PORT:-4000}:4000"
+      - "127.0.0.1:${HAVEN_BOT_PORT:-4001}:4001"
     volumes:
       - type: bind
         source: ${HAVEN_AREA_DIR:-./area}
@@ -21,4 +25,5 @@ services:
           create_host_path: false
       - ./log:/opt/haven/log
       - ./gods:/opt/haven/gods
+    restart: unless-stopped
     stop_grace_period: 30s

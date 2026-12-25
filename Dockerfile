@@ -12,7 +12,7 @@ FROM ubuntu:24.04
 
 LABEL org.opencontainers.image.title="Haven of the Embraced" \
       org.opencontainers.image.description="Haven of the Embraced (ROM 2.4 MUD Server)" \
-      org.opencontainers.image.source="https://github.com/Haven-of-the-Embraced/src"
+      org.opencontainers.image.source="https://github.com/Haven-of-the-Embraced/havenmud"
 
 ARG HAVEN_UID=1000
 ARG HAVEN_GID=1000

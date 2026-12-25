@@ -1,42 +1,73 @@
-# Haven of The Embraced
+# Haven of the Embraced
 
-Haven of The Embraced (Haven) is a text-based Multi-User Dungeon (MUD) style game, based on the ROM code-base. Haven was created by 'Ugha' and is actively maintained by the HavenMUD team.
+Haven of the Embraced (Haven) is a text-based Multi-User Dungeon (MUD) based on the ROM 2.4 codebase.
 
-## Compiling
+---
 
-Haven is written in C and requires gcc or an equivalent C compiler. Compilation is as simple as cloning the repository and invoking:
+## Quickstart with Docker (Recommended for Contributors)
 
-```bash
-make
-```
-
-## Run Haven
-
-Haven of The Embraced will not run without the associated /data and /area files, which were intentionally not provided in this repository. Those files can be recreated using the provided code as a guide for their contents.
-
+Works on **Windows, macOS, and Linux** with zero manual setup:
 
 ```bash
-./rom [port] [testrun]
+git clone https://github.com/Haven-of-the-Embraced/src.git havenmud
+cd havenmud
+docker compose up --build
 ```
-Port: Any port above 1024 is acceptable. If a port is not specified, it defaults to 4000
 
-Testrun: This option exists for CI/CD testing purposes. Invoking Haven with option testrun will cause the MUD to boot, complete three game_loops, and shutdown. 
+Connect with any MUD client or telnet to `localhost:4000`.
 
-## Contributing
-Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change. Issues labeled "Low Hanging Fruit" are relatively simple projects, great for someone just getting into MUD coding.
+- To stop cleanly (saving state): `docker compose down`
+- Optional configuration: `cp .env.template .env` to customize `HAVEN_PORT`, `RESEND_API_KEY` (for in-game email), or point `HAVEN_AREA_DIR` / `HAVEN_DATA_DIR` / `HAVEN_PLAYER_DIR` at an external bundle.
 
-### Procedure
+---
 
-1. Fork the repository
-2. Create your Feature Branch 
-    * Descriptive names are encouraged. 
-    * If you are coding a fix to formatting on 'who', a branch called 'whoformat' would be appropriate
-3. Commit your changes to the feature branch
-4. Open a Pull Request
+## Native Linux Build & Test
+
+Requires `gcc`, `make`, and `libcrypt-dev`:
+
+```bash
+# Clean build (safe for live binaries; swaps rom atomically on link)
+make -C src new -j2
+
+# Boot, run 3 game loops, and exit cleanly (CI smoke test)
+(cd src && ./rom 4055 testrun)
+```
+
+Optional warning audit (shows `-Wall` warnings without changing the default build):
+
+```bash
+make -C src new -j2 WARN=1
+```
+
+---
+
+## Repository Layout
+
+| Path | Purpose |
+| :--- | :--- |
+| `src/` | C server source, headers, and `Makefile` |
+| `area/` | Core tracked areas (`limbo.are`, `codespecii.are`; external `.are` files are gitignored) |
+| `data/` | Core data files (`area.lst`, `help.dat`, `command.dat`, `social.dat`, etc.) |
+| `scripts/` | Python email helper (`send_email.py`), Discord bot (`discord_bot/`), systemd units |
+| `.github/workflows/` | `ci.yml` (PR/push checks) and `deploy-production.yml` (Havenlive release deploy) |
+
+---
+
+## Production Releases (Havenlive — Port `2000`)
+
+1. Merge changes to `master` (all PRs must pass `ci.yml`: native build + `testrun`, Docker smoke test, and Python syntax check).
+2. Publish a **GitHub Release** (with a new tag).
+3. `.github/workflows/deploy-production.yml` will:
+   - Run `verify` (`make -C src new -j2` + `./rom 4055 testrun`) on the release tag.
+   - SSH into `/home/havenlive`, back up `src/rom` → `src/rom.prev`, update `src/` and `scripts/` only (never touching live `area/`, `data/`, or `player/`), and run an atomic `make -C src new -j2`.
+4. Log into Havenlive (port `2000`) and run `copyover` to switch to the new binary without dropping players.
+
+### Rollback
+- **Via GitHub Actions:** Go to **Actions → Deploy Production → Run workflow** and enter the previous release tag.
+- **On the server:** Restore `cp -f /home/havenlive/src/rom.prev /home/havenlive/src/rom` and run `copyover` in-game.
+
+---
 
 ## License
-Haven of The Embraced is covered under multiple Licenses. ROM, Diku and MERC licenses apply to code derived from those sources.
 
-Code written by the HavenMUD team are published under [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/legalcode).
-
-In brief, this means that you are free to share, edit, rework, rebuild, and redistribute this code in any fashion, so long as you follow the required licenses. In order to freely do so, you must give appropriate credit for the code (Included attribution headers in source files, a helpfile with attribution, etc) AND you must release your contributions under the same licenses as the code you received.
+ROM, Diku, and Merc licenses apply to derived code. Original HavenMUD team contributions are published under [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/legalcode).

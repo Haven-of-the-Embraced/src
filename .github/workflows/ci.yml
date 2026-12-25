@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build & Testrun
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build MUD
+        run: make -C src new -j2
+
+      - name: Run Boot & Loop Test
+        working-directory: src
+        run: ./rom 4055 testrun
+
+  docker:
+    name: Docker Build & Smoke Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Docker Image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: havenmud:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Run Container Smoke Test
+        run: |
+          mkdir -p log gods player/bk
+          docker run --rm \
+            --user "$(id -u):$(id -g)" \
+            -v "${{ github.workspace }}/area:/opt/haven/area" \
+            -v "${{ github.workspace }}/data:/opt/haven/data" \
+            -v "${{ github.workspace }}/player:/opt/haven/player" \
+            -v "${{ github.workspace }}/log:/opt/haven/log" \
+            -v "${{ github.workspace }}/gods:/opt/haven/gods" \
+            havenmud:ci 4055 testrun
+
+  python:
+    name: Python Scripts Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Syntax Check Python Scripts
+        run: |
+          python3 -m py_compile \
+            scripts/send_email.py \
+            scripts/import_production_areas.py \
+            scripts/discord_bot/bot.py

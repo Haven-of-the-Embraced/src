@@ -9,7 +9,7 @@ Haven of the Embraced (Haven) is a text-based Multi-User Dungeon (MUD) based on 
 Works on **Windows, macOS, and Linux** with zero manual setup:
 
 ```bash
-git clone https://github.com/Haven-of-the-Embraced/src.git havenmud
+git clone https://github.com/Haven-of-the-Embraced/havenmud.git
 cd havenmud
 docker compose up --build
 ```

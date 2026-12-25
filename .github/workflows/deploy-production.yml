@@ -1,0 +1,95 @@
+name: Deploy Production
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to deploy or roll back to (e.g. 5.0.0)"
+        required: true
+        type: string
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify Release Build
+    runs-on: ubuntu-latest
+    outputs:
+      target_tag: ${{ steps.resolve.outputs.tag }}
+    steps:
+      - name: Resolve Target Tag
+        id: resolve
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "tag=${{ inputs.tag }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=${{ github.event.release.tag_name }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout Release Tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.resolve.outputs.tag }}
+
+      - name: Build MUD
+        run: make -C src new -j2
+
+      - name: Run Boot & Loop Test
+        working-directory: src
+        run: ./rom 4055 testrun
+
+  deploy:
+    name: Deploy to Havenlive
+    needs: [verify]
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: SSH into Production Server and Build
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.NEW_SERVER_HOST }}
+          username: ${{ secrets.NEW_SERVER_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.NEW_SERVER_PORT }}
+          script: |
+            set -eu
+            TARGET_TAG="${{ needs.verify.outputs.target_tag }}"
+            echo "Deploying Havenlive tag: ${TARGET_TAG}"
+
+            # Supports both unified root (/home/havenlive) and legacy src/ repo
+            if [ -d /home/havenlive/.git ]; then
+              cd /home/havenlive
+              git fetch -p --tags
+              if [ -f src/rom ]; then
+                cp -f src/rom src/rom.prev
+              fi
+              # Only update code and scripts so live area/, data/, and player/ files are never overwritten
+              git checkout "${TARGET_TAG}" -- src scripts
+              make -C src new -j2
+            else
+              cd /home/havenlive/src
+              git fetch -p --tags
+              if [ -f rom ]; then
+                cp -f rom rom.prev
+              fi
+              git checkout "${TARGET_TAG}"
+              if [ -f src/Makefile ]; then
+                if [ -f src/rom ]; then
+                  cp -f src/rom src/rom.prev
+                fi
+                make -C src new -j2
+                cp -f src/rom ./rom.new
+                mv -f ./rom.new ./rom
+              else
+                make new -j2
+              fi
+            fi
+
+            echo "Build complete. Ready for in-game copyover on Havenlive (port 2000)."

@@ -4,15 +4,15 @@ Haven of The Embraced (Haven) is a text-based Multi-User Dungeon (MUD) style gam
 
 ## Compiling
 
-Haven is written in C and requires gcc or an equivalent C compiler. Compilation is as simple as cloning the repository and invoking:
+For the fastest setup using Docker, see the [root README](../README.md). To compile natively on Linux with `gcc` and `make`:
 
 ```bash
-make
+make new -j2
 ```
 
 ## Run Haven
 
-Haven of The Embraced will not run without the associated /data and /area files, which were intentionally not provided in this repository. Those files can be recreated using the provided code as a guide for their contents.
+The repository includes a starter `area/` and `data/` bundle at the repository root. You can also supply your own runtime bundle.
 
 
 ```bash

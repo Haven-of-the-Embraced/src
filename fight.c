@@ -6577,7 +6577,7 @@ void do_ground(CHAR_DATA *ch, char *argument)
         }
 
         STOPPED(victim, 2* PULSE_VIOLENCE);
-or 		DAZE_STATE(victim, 4 * PULSE_VIOLENCE);
+	DAZE_STATE(victim, 4 * PULSE_VIOLENCE);
         affect_join(victim, &af);
         gain_exp(ch, dicesuccess);
         check_improve(ch, gsn_ground, TRUE, 2);

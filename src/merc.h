@@ -663,6 +663,7 @@ struct  descriptor_data
     int         editor;     /* OLC */
     bool        gmcp_enabled; /* Client supports GMCP */
     bool        is_bot;       /* Discord bot */
+    bool        proxy_checked; /* Checked first line for HAProxy PROXY v1 header */
 };
 
 

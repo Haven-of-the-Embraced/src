@@ -112,6 +112,7 @@ const   char    go_ahead_str    [] = { '\0' };
 #endif
 
 #if defined(unix)
+#include <arpa/inet.h>
 #include <fcntl.h>
 #include <netdb.h>
 #include <netinet/in.h>
@@ -958,7 +959,16 @@ void game_loop_unix( int control, int bot_control )
             continue;
         }
 
+        bool was_proxy_unchecked = !d->proxy_checked;
         read_from_buffer( d );
+        if ( was_proxy_unchecked && d->proxy_checked && !d->is_bot && check_ban( d->host, BAN_ALL ) )
+        {
+            FD_CLR( d->descriptor, &out_set );
+            d->outtop = 0;
+            write_to_descriptor( d->descriptor, "Your site has been banned from this mud. If you feel you were unfairly banned. Please email haven@haven.wolfpaw.net for more information.\n\r", 0 );
+            close_socket( d );
+            continue;
+        }
         if ( d->incomm[0] != '\0' )
         {
         d->fcommand = TRUE;
@@ -1130,6 +1140,7 @@ void init_descriptor( int control, bool is_bot )
     {
     perror( "New_descriptor: getpeername" );
     dnew->host = str_dup( "(unknown)" );
+    dnew->proxy_checked = TRUE;
     }
     else
     {
@@ -1140,6 +1151,7 @@ void init_descriptor( int control, bool is_bot )
     int addr;
 
     addr = ntohl( sock.sin_addr.s_addr );
+    dnew->proxy_checked = ( is_bot || addr != INADDR_LOOPBACK );
     sprintf( buf, "%d.%d.%d.%d",
         ( addr >> 24 ) & 0xFF, ( addr >> 16 ) & 0xFF,
         ( addr >>  8 ) & 0xFF, ( addr       ) & 0xFF
@@ -1492,6 +1504,48 @@ void read_from_buffer( DESCRIPTOR_DATA *d )
     if ( k == 0 )
     d->incomm[k++] = ' ';
     d->incomm[k] = '\0';
+
+    /*
+     * Parse HAProxy PROXY protocol v1 header on loopback connections.
+     */
+    if ( !d->proxy_checked )
+    {
+        d->proxy_checked = TRUE;
+        if ( !strncmp( d->incomm, "PROXY TCP4 ", 11 ) || !strncmp( d->incomm, "PROXY TCP6 ", 11 ) )
+        {
+            char proto[8];
+            char src_ip[64];
+            char dst_ip[64];
+            int src_port = 0;
+            int dst_port = 0;
+
+            if ( sscanf( d->incomm, "PROXY %7s %63s %63s %d %d",
+                         proto, src_ip, dst_ip, &src_port, &dst_port ) == 5 )
+            {
+                struct in_addr addr4;
+                struct in6_addr addr6;
+                bool valid_ip = FALSE;
+
+                if ( !strcmp( proto, "TCP4" ) && inet_pton( AF_INET, src_ip, &addr4 ) == 1 )
+                    valid_ip = TRUE;
+                else if ( !strcmp( proto, "TCP6" ) && inet_pton( AF_INET6, src_ip, &addr6 ) == 1 )
+                    valid_ip = TRUE;
+
+                if ( valid_ip )
+                {
+                    free_string( d->host );
+                    d->host = str_dup( src_ip );
+                }
+            }
+
+            d->incomm[0] = '\0';
+            while ( d->inbuf[i] == '\n' || d->inbuf[i] == '\r' )
+                i++;
+            for ( j = 0; ( d->inbuf[j] = d->inbuf[i+j] ) != '\0'; j++ )
+                ;
+            return;
+        }
+    }
 
     /*
      * Deal with bozos with #repeat 1000 ...

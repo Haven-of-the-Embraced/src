@@ -1,0 +1,21 @@
+[
+  {
+    "name": "Getting Started",
+    "desc": "Placeholder wiki data for local development and CI builds.",
+    "groups": [
+      {
+        "id": "getting_started",
+        "title": "Wiki Data Placeholder",
+        "type": "sections",
+        "desc": "How to generate live wiki data from MUD helpfiles.",
+        "items": [
+          {
+            "title": "Generating wikiData.json",
+            "filename": "README.md",
+            "content": "# Wiki Data Placeholder\n\n<pre>\nProduction wiki data is generated from the MUD server's help.dat file.\n\nTo populate this file locally or in production, run:\n  ./web/scripts/update_website.sh\n\nOr generate only the JSON without rebuilding or restarting PM2:\n  python3 web/scripts/parse_help.py\n  python3 web/scripts/compile_wiki.py\n\nSee web/README.md for environment variable configuration (HELP_DAT_PATH, etc.).\n</pre>\n"
+          }
+        ]
+      }
+    ]
+  }
+]

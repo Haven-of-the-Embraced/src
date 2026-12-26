@@ -1,0 +1,64 @@
+name: Deploy Web
+
+on:
+  push:
+    branches: [ "master" ]
+    paths: [ "web/**" ]
+  workflow_dispatch:
+
+concurrency:
+  group: web-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify Web Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+  deploy:
+    name: Deploy Website to Production
+    needs: [verify]
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: SSH into Production Server and Deploy Web
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.NEW_SERVER_HOST }}
+          username: ${{ secrets.NEW_SERVER_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.NEW_SERVER_PORT }}
+          script: |
+            set -euo pipefail
+            cd /home/havenlive
+            git fetch origin master
+            # Only update web/ so live src/, area/, data/, player/, and untracked web/.env are never overwritten
+            git checkout origin/master -- web
+
+            cd /home/havenlive/web
+            npm ci
+            ./scripts/update_website.sh

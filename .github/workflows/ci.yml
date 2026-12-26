@@ -68,4 +68,31 @@ jobs:
           python3 -m py_compile \
             scripts/send_email.py \
             scripts/import_production_areas.py \
-            scripts/discord_bot/bot.py
+            scripts/discord_bot/bot.py \
+            web/scripts/parse_help.py \
+            web/scripts/compile_wiki.py
+
+  web:
+    name: Web Lint & Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build

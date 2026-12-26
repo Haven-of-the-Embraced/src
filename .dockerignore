@@ -8,6 +8,7 @@ gods
 log
 memdump
 import
+web
 src/obj/*.o
 src/obj/*.d
 src/rom
